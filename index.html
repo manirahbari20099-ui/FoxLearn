@@ -45,7 +45,7 @@
  <section class="view" id="reader"><button class="back" onclick="showView('lessons')">→ بازگشت به فهرست جلسات</button><div id="readerContent"></div></section>
  <section class="view" id="progress"><div class="section-head"><div><h2>پیشرفت تحصیلی من</h2><p>وضعیت مطالعه در همین مرورگر ذخیره می‌شود.</p></div></div><div class="panel" id="progressContent"></div></section>
  <section class="view" id="quiz"><div class="section-head"><div><h2>آزمون‌های تمرینی</h2><p>آزمون‌ها از فایل‌های درس خوانده می‌شوند.</p></div></div><div class="panel"><div id="quizArea"><div class="empty">برای هر جلسه می‌توان سؤال‌های چهارگزینه‌ای را در فایل متنی همان جلسه تعریف کرد.</div></div></div></section>
- <section class="view" id="about"><div class="section-head"><div><h2>راهنمای FoxLearn</h2><p>سامانه آموزشی مبتنی بر فایل‌های متنی</p></div></div><div class="reader"><h2>محتوا از فایل‌های TXT خوانده می‌شود</h2><p>ظاهر و امکانات سایت در همین فایل <b>index.html</b> قرار دارند. برای درس‌ها کافی است فایل‌های متنی را کنار index.html قرار بدهی و نام آن‌ها را در فایل <b>catalog.txt</b> بنویسی.</p><div class="callout">نکته فنی: مرورگر اجازه نمی‌دهد یک صفحه وب، فایل‌های دلخواه پوشه را بدون معرفی نام آن‌ها بخواند. بنابراین catalog.txt فهرست فایل‌ها را معرفی می‌کند و FoxLearn محتوای هر فایل را با fetch بارگذاری می‌کند. سایت را باید از طریق وب‌سرور یا GitHub Pages اجرا کنی؛ باز کردن مستقیم با file:// برای بارگذاری خودکار TXT مناسب نیست.</div><h2>قالب فایل فهرست</h2><pre style="white-space:pre-wrap;direction:ltr;text-align:left;background:#f5f7fb;padding:12px;border-radius:9px;font-size:10px">filename|grade|branch|subject|chapter|duration|title</pre><h2>قالب فایل هر جلسه</h2><pre style="white-space:pre-wrap;direction:ltr;text-align:left;background:#f5f7fb;padding:12px;border-radius:9px;font-size:10px">[خلاصه]\nخلاصه کوتاه جلسه\n[اهداف]\nهدف اول\nهدف دوم\n[توضیح]\nمتن کامل آموزش...\n[مثال]\nصورت مثال و پاسخ تشریحی...\n[تمرین]\nتمرین‌های تشریحی...\n[نکته]\nنکته مهم\n[سوال]\nسوال|گزینه اول|گزینه دوم|گزینه سوم|گزینه چهارم|شماره گزینه درست|توضیح پاسخ</pre></div></section>
+ <section class="view" id="about"><div class="section-head"><div><h2>راهنمای FoxLearn</h2><p>سامانه آموزشی مبتنی بر فایل‌های متنی</p></div></div><div class="reader"><h2>محتوا از فایل‌های TXT خوانده می‌شود</h2><p>ظاهر و امکانات سایت در همین فایل <b>index.html</b> قرار دارند. برای پایه اول، نام دقیق ۹ فایل متنی مستقیماً در کد index.html ثبت شده است؛ همه فایل‌ها باید دقیقاً با همین نام‌ها کنار index.html قرار بگیرند.</p><div class="callout">نکته فنی: مرورگر اجازه نمی‌دهد یک صفحه وب، فایل‌های دلخواه پوشه را بدون معرفی نام آن‌ها بخواند. در نسخه فعلی، فهرست ثابت فایل‌های پایه اول داخل index.html قرار دارد و FoxLearn هر فایل را با fetch بارگذاری می‌کند. سایت را باید از طریق وب‌سرور یا GitHub Pages اجرا کنی؛ باز کردن مستقیم با file:// برای بارگذاری خودکار TXT مناسب نیست.</div><h2>قالب فایل فهرست</h2><pre style="white-space:pre-wrap;direction:ltr;text-align:left;background:#f5f7fb;padding:12px;border-radius:9px;font-size:10px">filename|grade|branch|subject|chapter|duration|title</pre><h2>قالب فایل هر جلسه</h2><pre style="white-space:pre-wrap;direction:ltr;text-align:left;background:#f5f7fb;padding:12px;border-radius:9px;font-size:10px">[خلاصه]\nخلاصه کوتاه جلسه\n[اهداف]\nهدف اول\nهدف دوم\n[توضیح]\nمتن کامل آموزش...\n[مثال]\nصورت مثال و پاسخ تشریحی...\n[تمرین]\nتمرین‌های تشریحی...\n[نکته]\nنکته مهم\n[سوال]\nسوال|گزینه اول|گزینه دوم|گزینه سوم|گزینه چهارم|شماره گزینه درست|توضیح پاسخ</pre></div></section>
 </main>
 <script>
 const grades=[
@@ -72,7 +72,18 @@ function gradeCard(g){return `<div class="tile" onclick="openGrade('${g.id}')"><
 $('homeGrades').innerHTML=grades.slice(0,6).map(gradeCard).join('');
 $('allGrades').innerHTML=grades.map(gradeCard).join('');
 function openGrade(id){currentGrade=grades.find(g=>g.id===id);currentBranch=currentGrade.branches[0];$('gradeTitle').textContent=currentGrade.name+' · '+currentGrade.level;$('gradeDesc').textContent='شاخه تحصیلی و درس موردنظرت را انتخاب کن.';const filter=$('branchFilters');filter.innerHTML=currentGrade.branches.length>1?`<select id="branchSelect">${currentGrade.branches.map(x=>`<option>${x}</option>`).join('')}</select>`:'';if($('branchSelect'))$('branchSelect').onchange=e=>{currentBranch=e.target.value;renderSubjects()};renderSubjects();showView('subjects')}
-function renderSubjects(){let list=currentGrade.level==='ابتدایی'?baseSubjects['ابتدایی']:currentGrade.level==='متوسطه اول'?baseSubjects['متوسطه اول']:baseSubjects[currentBranch]||[];$('subjectsGrid').innerHTML=list.map((s,i)=>{let count=records.filter(r=>r.grade===currentGrade.id&&r.branch===currentBranch&&r.subject===s).length;return `<div class="tile" onclick="openSubject('${s.replace(/'/g,"\\'")}')"><div class="tile-top"><div class="tile-ic">${subjectIcons[i%subjectIcons.length]}</div><span class="pill">${count?count+' جلسه':'در انتظار محتوا'}</span></div><h3>${s}</h3><p>${currentGrade.name} · ${currentBranch}</p></div>`}).join('')}
+function renderSubjects(){
+ let list;
+ if(currentGrade.id==='1'){
+   list=[...new Set(records.filter(r=>r.grade==='1'&&r.branch==='عمومی').map(r=>r.subject))];
+ }else{
+   list=currentGrade.level==='ابتدایی'?baseSubjects['ابتدایی']:currentGrade.level==='متوسطه اول'?baseSubjects['متوسطه اول']:baseSubjects[currentBranch]||[];
+ }
+ $('subjectsGrid').innerHTML=list.map((s,i)=>{
+   let count=records.filter(r=>r.grade===currentGrade.id&&r.branch===currentBranch&&r.subject===s).length;
+   return `<div class="tile" onclick="openSubject('${s.replace(/'/g,"\\'")}')"><div class="tile-top"><div class="tile-ic">${subjectIcons[i%subjectIcons.length]}</div><span class="pill">${count?count+' جلسه':'در انتظار محتوا'}</span></div><h3>${s}</h3><p>${currentGrade.name} · ${currentBranch}</p></div>`;
+ }).join('') || '<div class="empty">فایل‌های پایه اول هنوز بارگذاری نشده‌اند. نام فایل‌ها و مسیر آن‌ها را بررسی کن.</div>';
+}
 function openSubject(s){currentSubject=s;$('subjectTitle').textContent=s;$('subjectDesc').textContent=currentGrade.name+' · '+currentBranch+' · فصل‌ها و جلسات آموزشی';let list=records.filter(r=>r.grade===currentGrade.id&&r.branch===currentBranch&&r.subject===s);$('lessonsGrid').innerHTML=list.length?list.map((r,i)=>`<div class="lesson-card" onclick="openLesson(${records.indexOf(r)})"><h4>${r.title||r.chapter}</h4><p>${r.summary||'آموزش مفهومی، مثال، تمرین و آزمون'}</p><div class="meta"><span>◷ ${r.duration||'۳۰'} دقیقه</span><span>${r.chapter}</span></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">هنوز فایل متنی برای این درس در catalog.txt ثبت نشده است.</div>';showView('lessons')}
 function parseSections(txt){let sections={},active='توضیح';txt.replace(/\r/g,'').split('\n').forEach(line=>{let m=line.trim().match(/^\[(.+?)\]$/);if(m){active=m[1].trim();sections[active]=sections[active]||[]}else{sections[active]=sections[active]||[];sections[active].push(line)}});return Object.fromEntries(Object.entries(sections).map(([k,v])=>[k,v.join('\n').trim()]).filter(x=>x[1]))}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -93,7 +104,39 @@ let timerInterval=null;function startTimer(min){if(timerInterval)clearInterval(t
 function renderRecent(){if(!recent.length)return;$('recent').innerHTML=recent.map(r=>`<div style="padding:9px 2px;border-bottom:1px solid var(--line);font-size:11px;display:flex;justify-content:space-between"><span>${esc(r.grade)} · ${esc(r.subject)} · ${esc(r.title)}</span><span style="color:var(--blue)">مشاهده</span></div>`).join('')}
 function renderProgress(){$('progressContent').innerHTML=`<h3>وضعیت کلی مطالعه</h3><p style="font-size:11px;color:var(--muted)">تعداد جلسات تکمیل‌شده: ${completed.length}</p><div class="bar"><i style="width:${records.length?Math.min(100,completed.length/records.length*100):0}%"></i></div><p class="status">${records.length?'از '+records.length+' جلسه بارگذاری‌شده':'هنوز محتوایی بارگذاری نشده است.'}</p><button class="outline" onclick="if(confirm('پیشرفت مطالعه پاک شود؟')){completed=[];localStorage.removeItem('foxlearn_completed');renderProgress();$('doneCount').textContent=0}">پاک کردن پیشرفت</button>`}
 function startQuiz(){let pool=records.flatMap(r=>{let raw=(r.sections||parseSections(r.text||''))['سوال']||'';return raw.split('\n').map(line=>{let p=line.split('|');return p.length>=7?{q:p[0],opts:p.slice(1,5),a:Number(p[5])-1,e:p.slice(6).join('|')}:null}).filter(Boolean)});if(!pool.length){$('quizArea').innerHTML='<div class="empty">هنوز سؤال آزمونی در فایل‌های TXT وجود ندارد.</div>';return}let q=pool.sort(()=>Math.random()-.5).slice(0,10);$('quizArea').innerHTML='<h3>آزمون '+q.length+' سؤالی</h3>'+q.map((x,i)=>`<div class="quiz-question" data-answer="${x.a}"><b>${i+1}. ${esc(x.q)}</b>${x.opts.map((o,j)=>`<button class="quiz-option" onclick="chooseAnswer(this,${j},${x.a})">${esc(o)}</button>`).join('')}<div class="status explanation" hidden>${esc(x.e)}</div></div>`).join('')}
-async function loadCatalog(){let status='';try{let res=await fetch('./catalog.txt',{cache:'no-store'});if(!res.ok)throw Error('catalog.txt پیدا نشد');let txt=await res.text();records=[];for(let line of txt.replace(/\r/g,'').split('\n')){line=line.trim();if(!line||line.startsWith('#'))continue;let p=line.split('|');if(p.length<7)continue;let [filename,grade,branch,subject,chapter,duration,title]=p;let r={filename:filename.trim(),grade:grade.trim(),branch:branch.trim(),subject:subject.trim(),chapter:chapter.trim(),duration:duration.trim(),title:title.trim()};try{let file=await fetch('./'+encodeURIComponent(r.filename),{cache:'no-store'});if(file.ok){r.text=await file.text();r.sections=parseSections(r.text);r.summary=(r.sections['خلاصه']||'').slice(0,130);records.push(r)}}catch(e){console.warn('خطا در خواندن '+r.filename,e)}}loadedFiles=records.length;$('fileCount').textContent=loadedFiles.toLocaleString('fa-IR');renderSubjectsIfOpen()}catch(e){console.info('مخزن TXT هنوز متصل نیست:',e.message);$('fileCount').textContent='۰';} }
+const gradeOneFiles = [
+ {filename:'g1_farsi.txt', grade:'1', branch:'عمومی', subject:'فارسی', chapter:'فارسی', duration:'۲۰', title:'فارسی می‌خوانم'},
+ {filename:'g1_negaresh.txt', grade:'1', branch:'عمومی', subject:'نگارش فارسی', chapter:'نگارش', duration:'۲۰', title:'فارسی می‌نویسم و نگارش'},
+ {filename:'g1_math.txt', grade:'1', branch:'عمومی', subject:'ریاضی', chapter:'ریاضی', duration:'۲۵', title:'ریاضی اول دبستان'},
+ {filename:'g1_science.txt', grade:'1', branch:'عمومی', subject:'علوم تجربی', chapter:'علوم', duration:'۲۰', title:'علوم تجربی'},
+ {filename:'g1_quran.txt', grade:'1', branch:'عمومی', subject:'آموزش قرآن', chapter:'قرآن', duration:'۱۵', title:'آموزش قرآن'},
+ {filename:'g1_world.txt', grade:'1', branch:'عمومی', subject:'جهان پیرامون', chapter:'جهان پیرامون', duration:'۲۰', title:'جهان پیرامون'},
+ {filename:'g1_art.txt', grade:'1', branch:'عمومی', subject:'هنر و خلاقیت', chapter:'هنر', duration:'۲۰', title:'هنر و خلاقیت'},
+ {filename:'g1_movement.txt', grade:'1', branch:'عمومی', subject:'حرکت و بازی', chapter:'حرکت و بازی', duration:'۲۰', title:'حرکت و بازی'},
+ {filename:'g1_life_skills.txt', grade:'1', branch:'عمومی', subject:'مهارت‌های تکمیلی زندگی', chapter:'مکمل', duration:'۱۵', title:'مهارت‌های تکمیلی زندگی'}
+];
+async function loadCatalog(){
+ records=[];
+ const results=await Promise.all(gradeOneFiles.map(async meta=>{
+   try{
+     const file=await fetch('./'+meta.filename,{cache:'no-store'});
+     if(!file.ok) throw new Error('HTTP '+file.status);
+     const text=await file.text();
+     const sections=parseSections(text);
+     return {...meta,text,sections,summary:(sections['خلاصه']||sections['توضیح']||'').slice(0,130)};
+   }catch(error){
+     console.error('FoxLearn: فایل پیدا نشد یا قابل خواندن نیست: '+meta.filename,error);
+     return null;
+   }
+ }));
+ records=results.filter(Boolean);
+ loadedFiles=records.length;
+ $('fileCount').textContent=loadedFiles.toLocaleString('fa-IR')+' از '+gradeOneFiles.length;
+ if(loadedFiles!==gradeOneFiles.length){
+   console.warn('FoxLearn: '+(gradeOneFiles.length-loadedFiles)+' فایل از '+gradeOneFiles.length+' فایل پایه اول بارگذاری نشد. فایل‌ها باید کنار index.html باشند.');
+ }
+ renderSubjectsIfOpen();
+}
 function renderSubjectsIfOpen(){if($('subjects').classList.contains('active')&&currentGrade)renderSubjects();if($('lessons').classList.contains('active')&&currentGrade)openSubject(currentSubject)}
 $('search').addEventListener('input',e=>{let q=e.target.value.trim();if(q.length<2)return;let found=records.filter(r=>(r.title+r.subject+r.chapter+r.grade+r.text).includes(q)).slice(0,8);if(!found.length)return;let box=$('recent');box.innerHTML='<b style="font-size:11px">نتایج جست‌وجو</b>'+found.map(r=>`<div style="padding:9px;border-bottom:1px solid var(--line);font-size:11px;cursor:pointer" onclick="openSearchResult('${r.filename.replace(/'/g,"\\'")}')">${esc(r.title)} · ${esc(r.subject)} · پایه ${esc(r.grade)}</div>`).join('');showView('home')});
 function openSearchResult(filename){let i=records.findIndex(r=>r.filename===filename);if(i<0)return;let r=records[i];currentGrade=grades.find(g=>g.id===r.grade)||grades[0];currentBranch=r.branch;currentSubject=r.subject;openLesson(i)}
